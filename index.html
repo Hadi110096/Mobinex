@@ -8,141 +8,27 @@
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#101827;
- color:#fff;
- font-family:Tahoma,Arial;
-}
-
-header{
- padding:27px 20px;
- background:linear-gradient(135deg,#102d45,#087f75);
-}
-
-header h1{
- font-size:30px;
- margin:0 0 9px;
-}
-
-header p{
- font-size:13px;
- color:#d6eeeb;
- margin:0;
-}
-
-main{
- max-width:650px;
- margin:auto;
- padding:17px;
-}
-
-.card{
- background:#1b2638;
- border:1px solid #34445a;
- border-radius:18px;
- padding:19px;
- margin-bottom:16px;
-}
-
-.card h2{
- font-size:17px;
- margin:0 0 12px;
-}
-
-.desc{
- font-size:13px;
- line-height:2;
- color:#b8c5d6;
-}
-
-.icon{
- font-size:28px;
- margin-bottom:10px;
-}
-
-button,.btn{
- display:block;
- width:100%;
- padding:14px;
- border:0;
- border-radius:12px;
- background:#0eaa91;
- color:white;
- font-size:15px;
- font-weight:bold;
- text-align:center;
- margin-top:12px;
- cursor:pointer;
-}
-
-button:disabled{
- opacity:.6;
- cursor:wait;
-}
-
-.secondary{
- background:#34445a;
-}
-
-input,select{
- width:100%;
- padding:13px;
- border:1px solid #40516a;
- background:#111b2b;
- color:#fff;
- border-radius:10px;
- margin:7px 0 14px;
- font-size:14px;
-}
-
-label{
- font-size:13px;
- color:#d5deeb;
-}
-
-input[type=file]{
- display:none;
-}
-
-.preview{
- width:100%;
- max-height:300px;
- object-fit:contain;
- background:#0e1725;
- border-radius:12px;
- margin-top:14px;
-}
-
-.result{
- padding:14px;
- background:#103b36;
- border-radius:12px;
- margin-top:13px;
- line-height:2;
- color:#d7fff5;
- font-size:14px;
- white-space:pre-line;
- overflow-wrap:anywhere;
-}
-
-.note{
- font-size:11px;
- color:#91a1b7;
- line-height:2;
-}
-
-.hidden{
- display:none;
-}
-
-footer{
- text-align:center;
- color:#8d9cb0;
- font-size:11px;
- padding:20px;
-}
+body{margin:0;background:#101827;color:#fff;font-family:Tahoma,Arial}
+header{padding:27px 20px;background:linear-gradient(135deg,#102d45,#087f75)}
+header h1{font-size:30px;margin:0 0 9px}
+header p{font-size:13px;color:#d6eeeb;margin:0}
+main{max-width:650px;margin:auto;padding:17px}
+.card{background:#1b2638;border:1px solid #34445a;border-radius:18px;padding:19px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 12px}
+.desc{font-size:13px;line-height:2;color:#b8c5d6}
+.icon{font-size:28px;margin-bottom:10px}
+button,.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#0eaa91;color:white;font-size:15px;font-weight:bold;text-align:center;margin-top:12px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#34445a}
+input,select{width:100%;padding:13px;border:1px solid #40516a;background:#111b2b;color:#fff;border-radius:10px;margin:7px 0 14px;font-size:14px}
+label{font-size:13px;color:#d5deeb}
+input[type=file]{display:none}
+.preview{width:100%;max-height:300px;object-fit:contain;background:#0e1725;border-radius:12px;margin-top:14px}
+.result{padding:14px;background:#103b36;border-radius:12px;margin-top:13px;line-height:2;color:#d7fff5;font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.error{background:#48252d;color:#ffe0e4}
+.note{font-size:11px;color:#91a1b7;line-height:2}
+.hidden{display:none}
+footer{text-align:center;color:#8d9cb0;font-size:11px;padding:20px}
 </style>
 </head>
 
@@ -155,16 +41,11 @@ footer{
 
 <main>
 
-<!-- تشخیص گوشی با عکس -->
-
 <section class="card">
-
 <div class="icon">📸</div>
-
 <h2>تشخیص گوشی با عکس</h2>
-
 <p class="desc">
-از گوشی عکس بگیر یا عکسی از گالری انتخاب کن تا هوش مصنوعی مدل آن را شناسایی کند.
+از گوشی عکس بگیر یا از گالری انتخاب کن تا هوش مصنوعی مدل آن را بررسی کند.
 </p>
 
 <label class="btn">
@@ -177,34 +58,25 @@ footer{
 <input id="gallery" type="file" accept="image/*">
 </label>
 
-<img id="preview" class="preview hidden" alt="عکس گوشی">
+<img id="preview" class="preview hidden" alt="پیش‌نمایش گوشی">
 
 <div id="photoMessage" class="result hidden"></div>
 
 <label>مدل گوشی (در صورت اطلاع)</label>
 <input id="phoneModel" placeholder="مثلاً Samsung A55 یا iPhone 13">
 
-<button onclick="confirmPhone()">تأیید مدل گوشی</button>
-
+<button id="confirmButton" onclick="confirmPhone()">تأیید مدل گوشی</button>
 <div id="confirmResult" class="result hidden"></div>
 
 <p class="note">
-تشخیص مدل به کیفیت عکس و اطلاعات قابل مشاهده بستگی دارد.
+تشخیص هوشمند به کیفیت عکس و پاسخ سرویس هوش مصنوعی بستگی دارد.
 </p>
-
 </section>
 
-<!-- تخمین قیمت گوشی دست دوم -->
-
 <section class="card">
-
 <div class="icon">♻️</div>
-
 <h2>تخمین قیمت گوشی کارکرده</h2>
-
-<p class="desc">
-قیمت آگهی‌های مشابه را وارد کن تا یک تخمین اولیه دریافت کنی.
-</p>
+<p class="desc">قیمت آگهی‌های مشابه را وارد کن تا یک تخمین اولیه دریافت کنی.</p>
 
 <label>مدل گوشی</label>
 <input id="usedModel" placeholder="مدل گوشی">
@@ -216,7 +88,6 @@ footer{
 <input id="high" type="number" placeholder="مثلاً 18000000">
 
 <label>وضعیت ظاهری</label>
-
 <select id="condition">
 <option value="0">سالم و تمیز</option>
 <option value="5">خط و خش جزئی</option>
@@ -225,39 +96,27 @@ footer{
 </select>
 
 <button onclick="estimate()">محاسبه قیمت حدودی</button>
-
 <div id="estimateResult" class="result hidden"></div>
 
 <p class="note">
-این تخمین بر اساس قیمت‌هایی است که وارد می‌کنی؛ هنوز اطلاعات زنده دیوار دریافت نمی‌شود.
+این تخمین بر اساس قیمت‌هایی است که وارد می‌کنی؛ هنوز قیمت زنده دیوار دریافت نمی‌شود.
 </p>
-
 </section>
 
-<!-- جستجوی گوشی نو -->
-
 <section class="card">
-
 <div class="icon">🛍️</div>
-
 <h2>پیدا کردن ارزان‌ترین قیمت گوشی نو</h2>
-
-<p class="desc">
-مدل گوشی موردنظرت را وارد کن.
-</p>
+<p class="desc">مدل گوشی موردنظرت را وارد کن.</p>
 
 <label>نام و مدل گوشی</label>
-
 <input id="newModel" placeholder="مثلاً iPhone 16 Pro 256GB">
 
 <button onclick="searchNew()">جست‌وجوی قیمت</button>
-
 <div id="newResult" class="result hidden"></div>
 
 <p class="note">
-اتصال فروشگاه‌ها و مقایسه قیمت‌ها هنوز فعال نشده است.
+اتصال فروشگاه‌ها هنوز فعال نشده است.
 </p>
-
 </section>
 
 </main>
@@ -272,18 +131,105 @@ Mobinex © 2026 | خرید هوشمند، انتخاب بهتر
 const WORKER_URL =
 "https://broad-mountain-b962.hadihajizadeh1378.workers.dev/";
 
+// حداکثر زمان انتظار برای پاسخ
+const TIMEOUT_MS = 15000;
+
 let photoURL = "";
+let requestNumber = 0;
 
-// نمایش و ارسال عکس برای هوش مصنوعی
+// کوچک کردن عکس برای ارسال سریع‌تر
+function compressImage(file){
 
+ return new Promise((resolve,reject)=>{
+
+  const image = new Image();
+  const localURL = URL.createObjectURL(file);
+
+  image.onload = function(){
+
+   try{
+
+    const maxSize = 1200;
+
+    let width = image.width;
+    let height = image.height;
+
+    if(width > maxSize || height > maxSize){
+
+     const ratio = Math.min(
+      maxSize / width,
+      maxSize / height
+     );
+
+     width = Math.round(width * ratio);
+     height = Math.round(height * ratio);
+
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = width;
+    canvas.height = height;
+
+    const context = canvas.getContext("2d");
+
+    context.drawImage(image,0,0,width,height);
+
+    const compressed = canvas.toDataURL(
+     "image/jpeg",
+     0.78
+    );
+
+    URL.revokeObjectURL(localURL);
+
+    resolve(compressed);
+
+   }catch(error){
+
+    URL.revokeObjectURL(localURL);
+    reject(error);
+
+   }
+
+  };
+
+  image.onerror = function(){
+
+   URL.revokeObjectURL(localURL);
+   reject(new Error("باز کردن عکس ناموفق بود."));
+
+  };
+
+  image.src = localURL;
+
+ });
+
+}
+
+// انتخاب و تحلیل عکس
 async function handlePhoto(file){
 
  if(!file) return;
 
+ const message = document.getElementById("photoMessage");
+ const preview = document.getElementById("preview");
+
  if(!file.type.startsWith("image/")){
+
   alert("لطفاً یک عکس انتخاب کن.");
   return;
+
  }
+
+ if(file.size > 15 * 1024 * 1024){
+
+  alert("حجم عکس زیاد است. یک عکس کوچک‌تر انتخاب کن.");
+  return;
+
+ }
+
+ requestNumber++;
+ const currentRequest = requestNumber;
 
  if(photoURL){
   URL.revokeObjectURL(photoURL);
@@ -291,58 +237,67 @@ async function handlePhoto(file){
 
  photoURL = URL.createObjectURL(file);
 
- const preview = document.getElementById("preview");
-
  preview.src = photoURL;
  preview.classList.remove("hidden");
 
- const message = document.getElementById("photoMessage");
+ message.classList.remove("hidden","error");
 
  message.textContent =
- "⏳ عکس دریافت شد؛ در حال ارسال به هوش مصنوعی...";
-
- message.classList.remove("hidden");
+ "⏳ در حال آماده‌سازی عکس و ارسال به هوش مصنوعی...";
 
  try{
 
-  // تبدیل عکس به Base64
+  // فشرده‌سازی عکس
+  const imageBase64 = await compressImage(file);
 
-  const imageBase64 = await new Promise((resolve,reject)=>{
+  if(currentRequest !== requestNumber) return;
 
-   const reader = new FileReader();
+  message.textContent =
+   "🤖 عکس ارسال شد؛ در حال شناسایی مدل گوشی...";
 
-   reader.onload = () => resolve(reader.result);
+  // کنترل زمان انتظار
+  const controller = new AbortController();
 
-   reader.onerror = () => reject(
-    new Error("خواندن عکس ناموفق بود.")
-   );
+  const timeout = setTimeout(
+   ()=>controller.abort(),
+   TIMEOUT_MS
+  );
 
-   reader.readAsDataURL(file);
+  let response;
 
-  });
+  try{
 
-  // ارسال عکس به Worker
+   response = await fetch(WORKER_URL,{
 
-  const response = await fetch(WORKER_URL,{
+    method:"POST",
 
-   method:"POST",
+    headers:{
+     "Content-Type":"application/json"
+    },
 
-   headers:{
-    "Content-Type":"application/json"
-   },
+    body:JSON.stringify({
+     imageBase64:imageBase64
+    }),
 
-   body:JSON.stringify({
-    imageBase64:imageBase64
-   })
+    signal:controller.signal
 
-  });
+   });
+
+  }finally{
+
+   clearTimeout(timeout);
+
+  }
 
   const data = await response.json();
+
+  if(currentRequest !== requestNumber) return;
 
   if(!response.ok){
 
    throw new Error(
-    data.error || data.message || "خطا در ارتباط با سرور"
+    data.error || data.message ||
+    "ارتباط با سرویس هوش مصنوعی ناموفق بود."
    );
 
   }
@@ -355,7 +310,7 @@ async function handlePhoto(file){
   if(!brand && !model){
 
    throw new Error(
-    "هوش مصنوعی نتوانست مدل گوشی را مشخص کند."
+    "هوش مصنوعی مدل گوشی را مشخص نکرد. لطفاً عکس واضح‌تری بگیر."
    );
 
   }
@@ -363,7 +318,6 @@ async function handlePhoto(file){
   let output = "✅ نتیجه شناسایی گوشی\n\n";
 
   output += "برند: " + (brand || "نامشخص") + "\n";
-
   output += "مدل احتمالی: " + (model || "نامشخص");
 
   if(result.confidence !== undefined){
@@ -385,9 +339,7 @@ async function handlePhoto(file){
 
    output += result.alternatives.map(item=>{
 
-    if(typeof item === "string"){
-     return item;
-    }
+    if(typeof item === "string") return item;
 
     return item.model || JSON.stringify(item);
 
@@ -403,51 +355,63 @@ async function handlePhoto(file){
 
   message.textContent = output;
 
-  // انتقال مدل شناسایی شده به کادر مدل گوشی
-
   if(model){
+
+   const detectedModel =
+    (brand ? brand + " " : "") + model;
 
    document.getElementById("phoneModel").value =
-    (brand ? brand + " " : "") + model;
-
-  }
-
-  if(model){
+    detectedModel;
 
    document.getElementById("usedModel").value =
-    (brand ? brand + " " : "") + model;
+    detectedModel;
 
   }
 
  }catch(error){
 
-  message.textContent =
-   "❌ شناسایی انجام نشد:\n" +
-   error.message +
-   "\nلطفاً تنظیمات Worker و اتصال اینترنت را بررسی کنیم.";
+  if(currentRequest !== requestNumber) return;
+
+  message.classList.add("error");
+
+  if(error.name === "AbortError"){
+
+   message.textContent =
+    "⏱ پاسخ بیشتر از ۱۵ ثانیه طول کشید. لطفاً دوباره تلاش کن یا مدل گوشی را دستی وارد کن.";
+
+  }else{
+
+   message.textContent =
+    "❌ شناسایی انجام نشد:\n" +
+    error.message;
+
+  }
 
  }
 
 }
 
-// اتصال دوربین و گالری
-
+// اتصال دوربین
 document.getElementById("camera")
 .addEventListener("change",function(){
 
  handlePhoto(this.files[0]);
 
+ this.value = "";
+
 });
 
+// اتصال گالری
 document.getElementById("gallery")
 .addEventListener("change",function(){
 
  handlePhoto(this.files[0]);
 
+ this.value = "";
+
 });
 
 // تأیید مدل گوشی
-
 function confirmPhone(){
 
  const model =
@@ -456,40 +420,39 @@ function confirmPhone(){
  if(!model){
 
   alert("لطفاً مدل گوشی را وارد کن.");
-
   return;
 
  }
 
  document.getElementById("usedModel").value = model;
 
- const box =
- document.getElementById("confirmResult");
+ const box = document.getElementById("confirmResult");
 
  box.textContent =
- "مدل انتخاب‌شده: " + model;
+  "مدل انتخاب‌شده: " + model;
 
  box.classList.remove("hidden");
 
 }
 
-// تخمین قیمت گوشی کارکرده
-
+// تخمین قیمت دست دوم
 function estimate(){
 
- const low =
- Number(document.getElementById("low").value);
+ const low = Number(
+  document.getElementById("low").value
+ );
 
- const high =
- Number(document.getElementById("high").value);
+ const high = Number(
+  document.getElementById("high").value
+ );
 
- const condition =
- Number(document.getElementById("condition").value);
+ const condition = Number(
+  document.getElementById("condition").value
+ );
 
  if(!low || !high || high < low){
 
   alert("لطفاً قیمت‌ها را درست وارد کن.");
-
   return;
 
  }
@@ -497,45 +460,43 @@ function estimate(){
  const average = (low + high) / 2;
 
  const estimated =
- average * (1 - condition / 100);
+  average * (1 - condition / 100);
 
  const box =
- document.getElementById("estimateResult");
+  document.getElementById("estimateResult");
 
  box.textContent =
- "مدل: " +
- (document.getElementById("usedModel").value || "نامشخص") +
- "\nمیانگین قیمت آگهی‌ها: " +
- Math.round(average).toLocaleString("en-US") +
- " تومان\nتخمین اولیه: " +
- Math.round(estimated).toLocaleString("en-US") +
- " تومان";
+  "مدل: " +
+  (document.getElementById("usedModel").value || "نامشخص") +
+  "\nمیانگین قیمت آگهی‌ها: " +
+  Math.round(average).toLocaleString("en-US") +
+  " تومان\nتخمین اولیه: " +
+  Math.round(estimated).toLocaleString("en-US") +
+  " تومان";
 
  box.classList.remove("hidden");
 
 }
 
 // جستجوی گوشی نو
-
 function searchNew(){
 
  const model =
- document.getElementById("newModel").value.trim();
+  document.getElementById("newModel").value.trim();
 
  if(!model){
 
   alert("مدل گوشی را وارد کن.");
-
   return;
 
  }
 
  const box =
- document.getElementById("newResult");
+  document.getElementById("newResult");
 
  box.textContent =
- "مدل " + model +
- " ثبت شد. اتصال فروشگاه‌ها هنوز فعال نشده است.";
+  "مدل " + model +
+  " ثبت شد. اتصال فروشگاه‌ها هنوز فعال نشده است.";
 
  box.classList.remove("hidden");
 
