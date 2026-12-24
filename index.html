@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Mobinex | موبایل هوشمند</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Tahoma,Arial}
+header{padding:27px 20px;background:linear-gradient(135deg,#102d45,#087f75)}
+header h1{font-size:30px;margin:0 0 9px}
+header p{font-size:13px;color:#d6eeeb;margin:0}
+main{max-width:650px;margin:auto;padding:17px}
+.card{background:#1b2638;border:1px solid #34445a;border-radius:18px;padding:19px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 12px}
+.desc{font-size:13px;line-height:2;color:#b8c5d6}
+.icon{font-size:28px;margin-bottom:10px}
+button,.btn{display:block;width:100%;padding:14px;border:0;border-radius:12px;background:#0eaa91;color:white;font-size:15px;font-weight:bold;text-align:center;margin-top:12px;cursor:pointer}
+.secondary{background:#34445a}
+input,select{width:100%;padding:13px;border:1px solid #40516a;background:#111b2b;color:#fff;border-radius:10px;margin:7px 0 14px;font-size:14px}
+label{font-size:13px;color:#d5deeb}
+input[type=file]{display:none}
+.preview{width:100%;max-height:300px;object-fit:contain;background:#0e1725;border-radius:12px;margin-top:14px}
+.result{padding:14px;background:#103b36;border-radius:12px;margin-top:13px;line-height:2;color:#d7fff5;font-size:14px}
+.note{font-size:11px;color:#91a1b7;line-height:2}
+.hidden{display:none}
+footer{text-align:center;color:#8d9cb0;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Mobinex</h1>
+<p>دستیار هوشمند خرید و فروش موبایل</p>
+</header>
+
+<main>
+
+<section class="card">
+<div class="icon">📸</div>
+<h2>تشخیص گوشی با عکس</h2>
+<p class="desc">از گوشی عکس بگیر یا عکسی از گالری انتخاب کن تا فرایند شناسایی مدل رو شروع کنیم.</p>
+
+<label class="btn">
+📷 عکس گرفتن با دوربین
+<input id="camera" type="file" accept="image/*" capture="environment">
+</label>
+
+<label class="btn secondary">
+🖼 انتخاب عکس از گالری
+<input id="gallery" type="file" accept="image/*">
+</label>
+
+<img id="preview" class="preview hidden" alt="پیش‌نمایش عکس گوشی">
+
+<div id="photoMessage" class="result hidden"></div>
+
+<label>مدل گوشی (در صورت اطلاع)</label>
+<input id="phoneModel" placeholder="مثلاً Samsung A55 یا iPhone 13">
+
+<button onclick="confirmPhone()">تأیید مدل گوشی</button>
+<div id="confirmResult" class="result hidden"></div>
+
+<p class="note">تشخیص خودکار هوش مصنوعی در مرحله اتصال سرویس فعال می‌شود. در حال حاضر مدل را خود مشتری تأیید می‌کند.</p>
+</section>
+
+<section class="card">
+<div class="icon">♻️</div>
+<h2>تخمین قیمت گوشی کارکرده</h2>
+<p class="desc">قیمت آگهی‌های مشابه را وارد کن تا یک تخمین اولیه دریافت کنی.</p>
+
+<label>مدل گوشی</label>
+<input id="usedModel" placeholder="مدل گوشی">
+
+<label>کمترین قیمت آگهی (تومان)</label>
+<input id="low" type="number" placeholder="مثلاً 15000000">
+
+<label>بیشترین قیمت آگهی (تومان)</label>
+<input id="high" type="number" placeholder="مثلاً 18000000">
+
+<label>وضعیت ظاهری</label>
+<select id="condition">
+<option value="0">سالم و تمیز</option>
+<option value="5">خط و خش جزئی</option>
+<option value="10">خط و خش زیاد</option>
+<option value="15">آسیب‌دیدگی جدی</option>
+</select>
+
+<button onclick="estimate()">محاسبه قیمت حدودی</button>
+<div id="estimateResult" class="result hidden"></div>
+<p class="note">این تخمین بر اساس قیمت‌هایی است که وارد می‌کنی؛ هنوز اطلاعات زنده دیوار دریافت نمی‌شود.</p>
+</section>
+
+<section class="card">
+<div class="icon">🛍️</div>
+<h2>پیدا کردن ارزان‌ترین قیمت گوشی نو</h2>
+<p class="desc">مدل گوشی موردنظرت را وارد کن تا برای جست‌وجو و مقایسه فروشگاه‌ها آماده شود.</p>
+
+<label>نام و مدل گوشی</label>
+<input id="newModel" placeholder="مثلاً iPhone 16 Pro 256GB">
+
+<button onclick="searchNew()">جست‌وجوی قیمت</button>
+<div id="newResult" class="result hidden"></div>
+<p class="note">اتصال به حداقل ۱۰ فروشگاه و نمایش ارزان‌ترین قیمت در مرحله بعد فعال می‌شود.</p>
+</section>
+
+</main>
+
+<footer>
+Mobinex © 2026 | خرید هوشمند، انتخاب بهتر
+</footer>
+
+<script>
+let photoURL = "";
+
+function handlePhoto(file){
+ if(!file) return;
+
+ if(!file.type.startsWith("image/")){
+  alert("لطفاً یک عکس انتخاب کن.");
+  return;
+ }
+
+ if(photoURL) URL.revokeObjectURL(photoURL);
+
+ photoURL = URL.createObjectURL(file);
+
+ const preview = document.getElementById("preview");
+ preview.src = photoURL;
+ preview.classList.remove("hidden");
+
+ const message = document.getElementById("photoMessage");
+ message.textContent = "عکس با موفقیت انتخاب شد. برای شناسایی واقعی مدل، سرویس هوش مصنوعی باید متصل شود.";
+ message.classList.remove("hidden");
+}
+
+document.getElementById("camera").addEventListener("change",function(){
+ handlePhoto(this.files[0]);
+});
+
+document.getElementById("gallery").addEventListener("change",function(){
+ handlePhoto(this.files[0]);
+});
+
+function confirmPhone(){
+ const model = document.getElementById("phoneModel").value.trim();
+
+ if(!model){
+  alert("لطفاً مدل گوشی را وارد کن.");
+  return;
+ }
+
+ document.getElementById("usedModel").value = model;
+
+ const box = document.getElementById("confirmResult");
+ box.textContent = "مدل انتخاب‌شده: " + model;
+ box.classList.remove("hidden");
+}
+
+function estimate(){
+ const low = Number(document.getElementById("low").value);
+ const high = Number(document.getElementById("high").value);
+ const condition = Number(document.getElementById("condition").value);
+
+ if(!low || !high || high < low){
+  alert("لطفاً قیمت‌ها را درست وارد کن.");
+  return;
+ }
+
+ const average = (low + high) / 2;
+ const estimated = average * (1 - condition / 100);
+
+ const box = document.getElementById("estimateResult");
+ box.innerHTML =
+ "مدل: " + (document.getElementById("usedModel").value || "نامشخص") +
+ "<br>میانگین قیمت آگهی‌ها: " + Math.round(average).toLocaleString("en-US") +
+ " تومان<br>تخمین اولیه با وضعیت ظاهری: " +
+ Math.round(estimated).toLocaleString("en-US") + " تومان";
+
+ box.classList.remove("hidden");
+}
+
+function searchNew(){
+ const model = document.getElementById("newModel").value.trim();
+
+ if(!model){
+  alert("مدل گوشی را وارد کن.");
+  return;
+ }
+
+ const box = document.getElementById("newResult");
+ box.textContent = "مدل " + model +
+ " برای جست‌وجوی قیمت ثبت شد. اتصال فروشگاه‌ها در مرحله بعد انجام می‌شود.";
+ box.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
